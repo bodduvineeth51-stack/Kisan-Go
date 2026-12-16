@@ -60,7 +60,7 @@ export default function CustomerForm({ editing, ownerId, onClose, onSaved, onDel
           autoFocus
         />
         <PhoneField id="customer-phone" label={t('phoneLabel')} value={phone} onChange={setPhone} />
-        {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
+        {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>}
         <PrimaryButton type="submit" disabled={loading}>
           {loading ? t('savingProfile') : t('save')}
         </PrimaryButton>
@@ -69,7 +69,7 @@ export default function CustomerForm({ editing, ownerId, onClose, onSaved, onDel
             type="button"
             onClick={handleDelete}
             disabled={loading}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-2xl text-base font-bold text-danger disabled:opacity-60"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-2xl text-base font-semibold text-danger disabled:opacity-60"
           >
             <Trash2 size={18} strokeWidth={2.2} aria-hidden="true" />
             {t('deleteCustomer')}

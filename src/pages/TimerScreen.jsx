@@ -175,10 +175,10 @@ export default function TimerScreen({
         {/* Header */}
         <div className="flex h-11 items-center gap-3">
           <BackButton onClick={onBack} />
-          <h1 className="min-w-0 flex-1 truncate text-[22px] font-extrabold tracking-[-0.5px]">{t('workInProgress')}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-[22px] font-bold tracking-[-0.5px]">{t('workInProgress')}</h1>
           {(running || sessions.length > 0) && (
             <span
-              className={`flex items-center gap-1.5 rounded-xl px-2.5 py-[5px] text-xs font-extrabold ${
+              className={`flex items-center gap-1.5 rounded-xl px-2.5 py-[5px] text-xs font-bold ${
                 running ? 'bg-live-bg text-live' : 'bg-idle-bg text-idle'
               }`}
             >
@@ -191,15 +191,15 @@ export default function TimerScreen({
         {/* Customer */}
         <div className="flex items-center gap-3 rounded-[20px] bg-surface py-2 pl-3 pr-2 shadow-card">
           <Avatar name={customer.name} size="lg" />
-          <span className="min-w-0 flex-1 truncate text-[17px] font-extrabold">{customer.name}</span>
-          <button onClick={onBack} className="min-h-11 rounded-xl bg-mint-50 px-3 text-sm font-bold text-primary">
+          <span className="min-w-0 flex-1 truncate text-[17px] font-bold">{customer.name}</span>
+          <button onClick={onBack} className="min-h-11 rounded-xl bg-mint-50 px-3 text-sm font-semibold text-primary">
             {t('change')}
           </button>
         </div>
 
         {/* Vehicle */}
         {vehicleRates.length === 0 ? (
-          <p className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-due">{t('noVehicles')}</p>
+          <p className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-due">{t('noVehicles')}</p>
         ) : (
           <div className={`grid gap-2.5 ${vehicleRates.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
             {vehicleRates.map((v) => {
@@ -207,7 +207,7 @@ export default function TimerScreen({
               return (
                 <ChoiceButton key={v.type} selected={on} onClick={() => setSelectedType(v.type)} className="flex-col gap-0! leading-[1.2]">
                   <span className="text-base">{v.type}</span>
-                  <span className={`text-xs ${on ? 'font-bold' : 'font-medium text-muted'}`}>
+                  <span className={`text-xs ${on ? 'font-semibold' : 'font-medium text-muted'}`}>
                     {t('ratePerHour', { rate: formatMoney(v.hourly_rate) })}
                   </span>
                 </ChoiceButton>
@@ -227,7 +227,7 @@ export default function TimerScreen({
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center" role="timer" aria-live="off">
-            <span className="text-[38px] font-extrabold leading-[1.15] tracking-[-1px] tabular-nums">{clock(clockSecs)}</span>
+            <span className="text-[38px] font-bold leading-[1.15] tracking-[-1px] tabular-nums">{clock(clockSecs)}</span>
           </div>
         </div>
 
@@ -238,7 +238,7 @@ export default function TimerScreen({
             className="flex h-[68px] shrink-0 items-center justify-center gap-3 rounded-[20px] bg-danger text-white shadow-danger active:scale-[0.98]"
           >
             <span className="h-[20px] w-[20px] rounded-[5px] bg-surface" />
-            <span className="text-2xl font-extrabold">{t('stopBtn')}</span>
+            <span className="text-2xl font-bold">{t('stopBtn')}</span>
           </button>
         ) : (
           <button
@@ -247,7 +247,7 @@ export default function TimerScreen({
             className="flex h-[68px] shrink-0 items-center justify-center gap-3 rounded-[20px] bg-ink text-white shadow-dark active:scale-[0.98] disabled:opacity-40"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor" /></svg>
-            <span className="text-[22px] font-extrabold">{sessions.length ? t('startAgain') : t('startBtn')}</span>
+            <span className="text-[22px] font-bold">{sessions.length ? t('startAgain') : t('startBtn')}</span>
           </button>
         )}
 
@@ -262,7 +262,7 @@ export default function TimerScreen({
                     {i + 1} · {fmtTime(s.start)} – {isLive ? t('now') : fmtTime(s.stop)}
                   </span>
                   <span className="flex items-center">
-                    <span className="font-bold">{sessionMins(s)} min</span>
+                    <span className="font-semibold">{sessionMins(s)} min</span>
                     <button
                       onClick={() => (isLive ? setActiveStart(null) : setSessions((prev) => prev.filter((_, j) => j !== i)))}
                       aria-label={t('removeSession', { n: i + 1 })}
@@ -276,18 +276,18 @@ export default function TimerScreen({
             })}
             <div className="flex items-center justify-between bg-primary px-4 py-3 text-white">
               <span>
-                <span className="block text-xs font-semibold text-white/80">{t('totalTime')}</span>
-                <span className="block text-[19px] font-extrabold">{formatHours(totalMins / 60)}</span>
+                <span className="block text-xs font-medium text-white/80">{t('totalTime')}</span>
+                <span className="block text-[19px] font-bold">{formatHours(totalMins / 60)}</span>
               </span>
               <span className="text-right">
-                <span className="block text-xs font-semibold text-white/80">{t('billSoFar')}</span>
-                <span className="block text-2xl font-extrabold tracking-[-0.5px]">{formatMoney(amount)}</span>
+                <span className="block text-xs font-medium text-white/80">{t('billSoFar')}</span>
+                <span className="block text-2xl font-bold tracking-[-0.5px]">{formatMoney(amount)}</span>
               </span>
             </div>
           </div>
         )}
 
-        {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
+        {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>}
 
         {/* Add time / Finish */}
         <div className="mt-auto flex gap-2.5 pt-1">
@@ -298,7 +298,7 @@ export default function TimerScreen({
           <button
             onClick={handleFinish}
             disabled={submitPhase !== null || !vehicle}
-            className="flex min-h-[58px] flex-1 items-center justify-center rounded-[18px] bg-primary px-3 text-[17px] font-extrabold text-white shadow-green active:scale-[0.98] disabled:opacity-60"
+            className="flex min-h-[58px] flex-1 items-center justify-center rounded-[18px] bg-primary px-3 text-[17px] font-bold text-white shadow-green active:scale-[0.98] disabled:opacity-60"
           >
             {submitPhase === 'saving' ? t('savingLabel') : submitPhase === 'sending' ? t('sendingWaLabel') : t('submitJob')}
           </button>
@@ -312,12 +312,12 @@ export default function TimerScreen({
               <Field id="manual-start" label={t('startLabel')} type="datetime-local" value={manualStart} onChange={(e) => setManualStart(e.target.value)} />
               <Field id="manual-stop" label={t('stopLabel')} type="datetime-local" value={manualStop} onChange={(e) => setManualStop(e.target.value)} />
             </div>
-            {manualError && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{manualError}</p>}
+            {manualError && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{manualError}</p>}
             <PrimaryButton type="submit">{t('save')}</PrimaryButton>
             <button
               type="button"
               onClick={() => { setShowAddTime(false); setShowVoice(true) }}
-              className="flex min-h-[52px] items-center justify-center gap-2 rounded-[18px] bg-mint-50 text-base font-bold text-primary"
+              className="flex min-h-[52px] items-center justify-center gap-2 rounded-[18px] bg-mint-50 text-base font-semibold text-primary"
             >
               <Mic size={20} strokeWidth={2.2} aria-hidden="true" />
               {t('addByVoice')}
@@ -386,7 +386,7 @@ function BillSent({ customer, role, record, whatsapp_status, sessionCount, onRet
               ? <Check size={34} strokeWidth={3} aria-hidden="true" />
               : <Wallet size={30} strokeWidth={2.4} aria-hidden="true" />}
           </span>
-          <h1 className="text-[24px] font-extrabold leading-[1.15] tracking-[-0.5px]">
+          <h1 className="text-[24px] font-bold leading-[1.15] tracking-[-0.5px]">
             {sent ? t('billSentTitle') : sending ? t('sendingWaLabel') : t('billSavedTitle')}
           </h1>
           <p className="text-[15px] font-medium text-muted">{customer.name}</p>
@@ -394,8 +394,8 @@ function BillSent({ customer, role, record, whatsapp_status, sessionCount, onRet
 
         <div className="overflow-hidden rounded-[20px] bg-surface shadow-card">
           <div className="flex items-center justify-between border-b border-divider px-[18px] py-3">
-            <span className="text-base font-extrabold">{t('bill')}</span>
-            <span className="text-[13px] font-semibold text-muted">{date} · {record.vehicle_type}</span>
+            <span className="text-base font-bold">{t('bill')}</span>
+            <span className="text-[13px] font-medium text-muted">{date} · {record.vehicle_type}</span>
           </div>
           <div className="flex flex-col gap-2 px-[18px] py-3 text-[15px]">
             <Line label={t('workSessions')} value={sessionCount} />
@@ -403,15 +403,15 @@ function BillSent({ customer, role, record, whatsapp_status, sessionCount, onRet
             <Line label={t('rate')} value={t('ratePerHour', { rate: formatMoney(record.hourly_rate) })} />
           </div>
           <div className="flex items-center justify-between bg-mint-50 px-[18px] py-3.5 text-primary">
-            <span className="text-base font-extrabold">{t('total')}</span>
-            <span className="text-[28px] font-extrabold leading-none tracking-[-0.8px]">{formatMoney(record.amount)}</span>
+            <span className="text-base font-bold">{t('total')}</span>
+            <span className="text-[28px] font-bold leading-none tracking-[-0.8px]">{formatMoney(record.amount)}</span>
           </div>
         </div>
 
         {!sent && !sending && (
           <div role="alert" className="flex items-center gap-3 rounded-[18px] bg-due-bg px-4 py-3">
-            <p className="flex-1 text-sm font-semibold text-due">{role === 'driver' ? t('billNotSentDriver') : t('billNotSentOwner')}</p>
-            <button onClick={onRetry} className="flex min-h-11 items-center gap-1.5 rounded-xl bg-surface px-3 text-sm font-bold text-due">
+            <p className="flex-1 text-sm font-medium text-due">{role === 'driver' ? t('billNotSentDriver') : t('billNotSentOwner')}</p>
+            <button onClick={onRetry} className="flex min-h-11 items-center gap-1.5 rounded-xl bg-surface px-3 text-sm font-semibold text-due">
               <RotateCw size={16} strokeWidth={2.6} aria-hidden="true" />
               {t('retryShort')}
             </button>
@@ -425,7 +425,7 @@ function BillSent({ customer, role, record, whatsapp_status, sessionCount, onRet
               {paid ? t('markedPaid') : t('gotCashNow')}
             </SecondaryButton>
           )}
-          {payError && <p role="alert" className="text-center text-sm font-semibold text-danger">{payError}</p>}
+          {payError && <p role="alert" className="text-center text-sm font-medium text-danger">{payError}</p>}
           <PrimaryButton onClick={onDone}>{t('done')}</PrimaryButton>
         </div>
       </div>
@@ -437,7 +437,7 @@ function Line({ label, value }) {
   return (
     <div className="flex justify-between">
       <span className="font-medium text-muted">{label}</span>
-      <span className="font-bold">{value}</span>
+      <span className="font-semibold">{value}</span>
     </div>
   )
 }

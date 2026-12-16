@@ -12,7 +12,7 @@ function Row({ label, value }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-divider py-3 last:border-b-0">
       <span className="text-sm font-medium text-muted">{label}</span>
-      <span className="min-w-0 truncate text-right text-base font-bold text-ink">{value}</span>
+      <span className="min-w-0 truncate text-right text-base font-semibold text-ink">{value}</span>
     </div>
   )
 }
@@ -20,7 +20,7 @@ function Row({ label, value }) {
 function Card({ title, children }) {
   return (
     <div className="rounded-[22px] bg-surface px-5 pb-1 pt-4 shadow-card">
-      <h2 className="text-lg font-extrabold text-ink">{title}</h2>
+      <h2 className="text-lg font-bold text-ink">{title}</h2>
       {children}
     </div>
   )
@@ -63,11 +63,11 @@ export default function DriverProfile({ me, phone, onSignOut, onAccessRemoved, a
 
         {/* Who you are */}
         <div className="flex items-center gap-4 rounded-[22px] bg-surface p-4 shadow-card">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-mint-100 text-xl font-extrabold text-primary">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-mint-100 text-xl font-bold text-primary">
             {initials}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xl font-extrabold leading-tight tracking-[-0.4px]">{me.name}</p>
+            <p className="truncate text-xl font-bold leading-tight tracking-[-0.4px]">{me.name}</p>
             <p className="mt-0.5 text-sm font-medium text-muted">{formatPhone(phone)} · {t('roleDriver')}</p>
           </div>
         </div>
@@ -77,14 +77,14 @@ export default function DriverProfile({ me, phone, onSignOut, onAccessRemoved, a
           <Row label={t('profileJobsRecorded')} value={jobs ? jobs.length : pending} />
           <Row label={t('profileLastJob')} value={jobs ? (lastJob ? fmtDate(lastJob) : t('profileNoJobs')) : pending} />
           {jobs === null && (
-            <button onClick={fetchJobs} className="min-h-11 w-full text-sm font-bold text-primary underline">
+            <button onClick={fetchJobs} className="min-h-11 w-full text-sm font-semibold text-primary underline">
               {t('retry')}
             </button>
           )}
         </Card>
 
         <Card title={t('profileVehicles')}>
-          {vehicles.length === 0 && <p className="py-3 text-sm font-semibold text-due">{t('noVehicles')}</p>}
+          {vehicles.length === 0 && <p className="py-3 text-sm font-medium text-due">{t('noVehicles')}</p>}
           {vehicles.map((v) => (
             <Row key={v.type} label={v.type} value={`₹${Number(v.hourly_rate).toLocaleString('en-IN')}/${t('hrShort')}`} />
           ))}
@@ -93,7 +93,7 @@ export default function DriverProfile({ me, phone, onSignOut, onAccessRemoved, a
         {onSwitchToOwner && (
           <button
             onClick={onSwitchToOwner}
-            className="flex min-h-14 items-center justify-center gap-2 rounded-[18px] bg-surface px-4 text-base font-bold text-primary shadow-card active:scale-[0.98]"
+            className="flex min-h-14 items-center justify-center gap-2 rounded-[18px] bg-surface px-4 text-base font-semibold text-primary shadow-card active:scale-[0.98]"
           >
             <Repeat size={20} strokeWidth={2.4} aria-hidden="true" />
             {t('switchToOwner')}
@@ -102,7 +102,7 @@ export default function DriverProfile({ me, phone, onSignOut, onAccessRemoved, a
 
         <button
           onClick={onSignOut}
-          className="flex min-h-14 items-center justify-center gap-2 rounded-[18px] bg-surface text-base font-bold text-danger shadow-card active:scale-[0.98]"
+          className="flex min-h-14 items-center justify-center gap-2 rounded-[18px] bg-surface text-base font-semibold text-danger shadow-card active:scale-[0.98]"
         >
           <LogOut size={20} strokeWidth={2.4} aria-hidden="true" />
           {t('signOut')}

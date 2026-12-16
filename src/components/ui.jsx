@@ -17,7 +17,7 @@ export function LogoMark({ size = 38, className = '' }) {
 
 export function Wordmark({ className = 'text-[22px] tracking-[-0.5px]' }) {
   return (
-    <span className={`font-extrabold text-ink ${className}`}>
+    <span className={`font-bold text-ink ${className}`}>
       Kisan<span className="text-primary-bright">Go</span>
     </span>
   )
@@ -49,7 +49,7 @@ export function BackButton({ onClick, label, flat = false }) {
 export function PageHeader({ title, chip, right }) {
   return (
     <div className="flex min-h-11 items-center justify-between gap-3">
-      <h1 className="min-w-0 truncate text-[28px] font-extrabold tracking-[-0.8px] text-ink">{title}</h1>
+      <h1 className="min-w-0 truncate text-[28px] font-bold tracking-[-0.8px] text-ink">{title}</h1>
       <div className="flex shrink-0 items-center gap-2">
         {chip != null && <Chip>{chip}</Chip>}
         {right}
@@ -70,7 +70,7 @@ const CHIP_TONES = {
 export function Chip({ tone = 'mint', small = false, className = '', children }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap font-bold ${
+      className={`inline-flex items-center gap-1 whitespace-nowrap font-semibold ${
         small ? 'rounded-lg px-2 py-px text-xs' : 'rounded-xl px-3 py-[5px] text-[13px]'
       } ${CHIP_TONES[tone]} ${className}`}
     >
@@ -83,7 +83,7 @@ export function Spinner({ label }) {
   return (
     <div role="status" className="flex flex-col items-center gap-3 py-10">
       <div className="h-8 w-8 animate-spin rounded-full border-4 border-mint-200 border-t-primary" />
-      {label && <p className="text-sm font-semibold text-muted">{label}</p>}
+      {label && <p className="text-sm font-medium text-muted">{label}</p>}
     </div>
   )
 }
@@ -92,9 +92,9 @@ export function ErrorCard({ message, onRetry }) {
   const { t } = useTrans()
   return (
     <div role="alert" className="rounded-[18px] bg-surface px-4 py-3 text-center shadow-card">
-      <p className="text-sm font-semibold text-danger">{message || t('somethingWrong')}</p>
+      <p className="text-sm font-medium text-danger">{message || t('somethingWrong')}</p>
       {onRetry && (
-        <button onClick={onRetry} className="mt-1 min-h-11 px-3 text-sm font-bold text-primary underline">
+        <button onClick={onRetry} className="mt-1 min-h-11 px-3 text-sm font-semibold text-primary underline">
           {t('retry')}
         </button>
       )}
@@ -105,7 +105,7 @@ export function ErrorCard({ message, onRetry }) {
 export function EmptyCard({ title, sub }) {
   return (
     <div className="rounded-[18px] bg-surface px-4 py-8 text-center shadow-card">
-      <p className="text-base font-bold text-ink">{title}</p>
+      <p className="text-base font-semibold text-ink">{title}</p>
       {sub && <p className="mt-1 text-sm font-medium text-muted">{sub}</p>}
     </div>
   )
@@ -134,7 +134,7 @@ export function Sheet({ title, onClose, children }) {
       >
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-border" />
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="text-[22px] font-extrabold tracking-[-0.5px] text-ink">{title}</h2>
+          <h2 className="text-[22px] font-bold tracking-[-0.5px] text-ink">{title}</h2>
           <button
             onClick={onClose}
             aria-label={t('close')}
@@ -153,7 +153,7 @@ const FIELD_BOX =
   'rounded-[18px] border-2 border-border bg-surface transition-shadow focus-within:border-primary-bright focus-within:shadow-[0_0_0_5px_#DCFCE7]'
 
 export function FieldLabel({ htmlFor, children }) {
-  return <label htmlFor={htmlFor} className="text-[15px] font-bold text-ink">{children}</label>
+  return <label htmlFor={htmlFor} className="text-[15px] font-semibold text-ink">{children}</label>
 }
 
 // Labelled text input (login screen style).
@@ -164,7 +164,7 @@ export function Field({ id, label, hint, className = '', inputClassName = '', ..
       <div className={`flex h-[58px] items-center overflow-hidden ${FIELD_BOX}`}>
         <input
           id={id}
-          className={`h-full min-w-0 flex-1 bg-transparent px-4 text-[17px] font-semibold text-ink outline-none placeholder:font-medium placeholder:text-muted/60 ${inputClassName}`}
+          className={`h-full min-w-0 flex-1 bg-transparent px-4 text-[17px] font-medium text-ink outline-none placeholder:font-medium placeholder:text-muted/60 ${inputClassName}`}
           {...input}
         />
       </div>
@@ -179,7 +179,7 @@ export function PhoneField({ id, label, hint, big = false, value, onChange, clas
     <div className={`flex flex-col gap-2 ${className}`}>
       {label && <FieldLabel htmlFor={id}>{label}</FieldLabel>}
       <div className={`flex items-center overflow-hidden ${big ? 'h-[62px]' : 'h-[58px]'} ${FIELD_BOX}`}>
-        <span className={`flex h-full items-center bg-mint-50 px-4 font-bold text-primary ${big ? 'text-[19px]' : 'text-[17px]'}`}>
+        <span className={`flex h-full items-center bg-mint-50 px-4 font-semibold text-primary ${big ? 'text-[19px]' : 'text-[17px]'}`}>
           +91
         </span>
         <input
@@ -190,7 +190,7 @@ export function PhoneField({ id, label, hint, big = false, value, onChange, clas
           placeholder="9876543210"
           value={value}
           onChange={(e) => onChange(e.target.value.replace(/\D/g, ''))}
-          className={`h-full min-w-0 flex-1 bg-transparent px-3.5 font-bold tracking-[1px] text-ink outline-none placeholder:font-medium placeholder:tracking-normal placeholder:text-muted/60 ${big ? 'text-[21px]' : 'text-[18px]'}`}
+          className={`h-full min-w-0 flex-1 bg-transparent px-3.5 font-semibold tracking-[1px] text-ink outline-none placeholder:font-medium placeholder:tracking-normal placeholder:text-muted/60 ${big ? 'text-[21px]' : 'text-[18px]'}`}
           {...input}
         />
       </div>
@@ -208,8 +208,8 @@ export function ChoiceButton({ selected, onClick, children, className = '', ...r
       aria-pressed={selected}
       className={`flex min-h-[56px] items-center justify-center gap-2 rounded-[18px] border-2 px-3 text-center transition-colors active:scale-[0.98] ${
         selected
-          ? 'border-primary-bright bg-mint-100 font-extrabold text-primary'
-          : 'border-border bg-field font-semibold text-ink'
+          ? 'border-primary-bright bg-mint-100 font-bold text-primary'
+          : 'border-border bg-field font-medium text-ink'
       } ${className}`}
       {...rest}
     >
@@ -222,7 +222,7 @@ export function ChoiceButton({ selected, onClick, children, className = '', ...r
 export function PrimaryButton({ arrow = false, className = '', children, ...rest }) {
   return (
     <button
-      className={`flex min-h-[60px] w-full items-center justify-center gap-2 rounded-[18px] bg-primary px-4 text-lg font-bold text-white shadow-green transition-transform active:scale-[0.98] disabled:opacity-60 ${className}`}
+      className={`flex min-h-[60px] w-full items-center justify-center gap-2 rounded-[18px] bg-primary px-4 text-lg font-semibold text-white shadow-green transition-transform active:scale-[0.98] disabled:opacity-60 ${className}`}
       {...rest}
     >
       {children}
@@ -235,7 +235,7 @@ export function PrimaryButton({ arrow = false, className = '', children, ...rest
 export function SecondaryButton({ className = '', children, ...rest }) {
   return (
     <button
-      className={`flex min-h-[58px] items-center justify-center gap-2 rounded-[18px] bg-surface px-4 text-base font-extrabold text-primary shadow-card transition-transform active:scale-[0.98] disabled:opacity-60 ${className}`}
+      className={`flex min-h-[58px] items-center justify-center gap-2 rounded-[18px] bg-surface px-4 text-base font-bold text-primary shadow-card transition-transform active:scale-[0.98] disabled:opacity-60 ${className}`}
       {...rest}
     >
       {children}
@@ -248,7 +248,7 @@ export function DateTile({ iso, solid = false }) {
   const d = new Date(iso)
   return (
     <span
-      className={`flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl text-[11px] font-extrabold uppercase leading-[1.1] ${
+      className={`flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl text-[11px] font-bold uppercase leading-[1.1] ${
         solid ? 'bg-primary text-white' : 'bg-mint-50 text-primary'
       }`}
     >

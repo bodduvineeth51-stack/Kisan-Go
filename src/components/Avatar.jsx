@@ -10,7 +10,7 @@ const SIZES = {
 
 export default function Avatar({ name = '', size = 'md' }) {
   return (
-    <span className={`flex shrink-0 items-center justify-center bg-mint-100 font-bold text-primary ${SIZES[size]}`}>
+    <span className={`flex shrink-0 items-center justify-center bg-mint-100 font-semibold text-primary ${SIZES[size]}`}>
       {initials(name)}
     </span>
   )

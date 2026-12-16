@@ -14,7 +14,7 @@ import { useWorkLabel } from '../lib/useWorkLabel'
 // went out normally needs no extra text.
 function StatusChip({ record, customer }) {
   const { t } = useTrans()
-  const base = 'mt-0.5 inline-block rounded-md px-1.5 text-[11px] font-bold'
+  const base = 'mt-0.5 inline-block rounded-md px-1.5 text-[11px] font-semibold'
   if (customer?.is_paid) return <span className={`${base} bg-mint-100 text-primary`}>{t('paid')}</span>
   if (record.whatsapp_status === 'sent' || record.whatsapp_status === 'sending') return null
   return <span className={`${base} bg-due-bg text-due`}>{t('billNotSent')}</span>
@@ -103,7 +103,7 @@ export default function Home({ owner, activeTab, onTabChange, onOpenCustomer }) 
         {/* Greeting */}
         <div>
           <div className="text-sm font-medium text-muted">{dateLabel}</div>
-          <h1 className="mt-0.5 text-[26px] font-extrabold leading-[1.15] tracking-[-0.6px]">
+          <h1 className="mt-0.5 text-[26px] font-bold leading-[1.15] tracking-[-0.6px]">
             {t('namaste', { name: owner.name })}
           </h1>
         </div>
@@ -113,10 +113,10 @@ export default function Home({ owner, activeTab, onTabChange, onOpenCustomer }) 
         {/* Today's earnings */}
         <div className="flex flex-col gap-1 rounded-[24px] bg-primary p-5 text-white shadow-hero">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-white/80">{t('todaysEarnings')}</span>
-            <span className="text-[13px] font-semibold text-white/80">{formatHours(todayHours)} · {jobsLabel}</span>
+            <span className="text-sm font-medium text-white/80">{t('todaysEarnings')}</span>
+            <span className="text-[13px] font-medium text-white/80">{formatHours(todayHours)} · {jobsLabel}</span>
           </div>
-          <div className="text-[40px] font-extrabold leading-tight tracking-[-1.2px]">
+          <div className="text-[40px] font-bold leading-tight tracking-[-1.2px]">
             {loading ? '…' : formatMoney(todayAmount)}
           </div>
           {pendingCount > 0 && (
@@ -124,8 +124,8 @@ export default function Home({ owner, activeTab, onTabChange, onOpenCustomer }) 
               onClick={() => onTabChange('earnings')}
               className="mt-2 flex min-h-11 items-center gap-2 rounded-2xl bg-white/[0.14] px-3.5 py-2 text-left"
             >
-              <span className="flex-1 text-sm font-semibold">
-                <b className="font-extrabold">{formatMoney(pendingTotal)}</b>{' '}
+              <span className="flex-1 text-sm font-medium">
+                <b className="font-bold">{formatMoney(pendingTotal)}</b>{' '}
                 <span className="text-white/85">{t('toCollectFrom', { n: pendingCount })}</span>
               </span>
               <ChevronRight size={20} strokeWidth={2.4} aria-hidden="true" />
@@ -136,8 +136,8 @@ export default function Home({ owner, activeTab, onTabChange, onOpenCustomer }) 
         {/* Today's jobs */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-extrabold tracking-[-0.3px]">{t('todaysJobs')}</h2>
-            <button onClick={() => onTabChange('customers')} className="min-h-11 px-1 text-sm font-bold text-primary">
+            <h2 className="text-lg font-bold tracking-[-0.3px]">{t('todaysJobs')}</h2>
+            <button onClick={() => onTabChange('customers')} className="min-h-11 px-1 text-sm font-semibold text-primary">
               {t('seeAll')}
             </button>
           </div>
@@ -152,8 +152,8 @@ export default function Home({ owner, activeTab, onTabChange, onOpenCustomer }) 
             <div key={g.vehicle} className="overflow-hidden rounded-[20px] bg-surface shadow-card">
               <div className="flex items-center gap-2 border-b border-divider bg-mint-50 px-3.5 py-2.5">
                 <Tractor size={18} strokeWidth={2.2} className="shrink-0 text-primary" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate text-[15px] font-extrabold">{g.vehicle}</span>
-                <span className="text-[13px] font-semibold text-muted">{formatHours(g.hours)} · {formatMoney(g.amount)}</span>
+                <span className="min-w-0 flex-1 truncate text-[15px] font-bold">{g.vehicle}</span>
+                <span className="text-[13px] font-medium text-muted">{formatHours(g.hours)} · {formatMoney(g.amount)}</span>
               </div>
               {g.jobs.map((r) => {
                 const c = customerMap[r.customer_id]
@@ -165,13 +165,13 @@ export default function Home({ owner, activeTab, onTabChange, onOpenCustomer }) 
                   >
                     <Avatar name={c?.name} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-base font-bold">{c?.name ?? '—'}</span>
+                      <span className="block truncate text-base font-semibold">{c?.name ?? '—'}</span>
                       <span className="block truncate text-[13px] font-medium text-muted">
                         {[formatHours(r.total_hours), driverOf(r)].filter(Boolean).join(' · ')}
                       </span>
                     </span>
                     <span className="flex flex-col items-end">
-                      <span className="text-base font-extrabold">{formatMoney(r.amount)}</span>
+                      <span className="text-base font-bold">{formatMoney(r.amount)}</span>
                       <StatusChip record={r} customer={c} />
                     </span>
                   </button>

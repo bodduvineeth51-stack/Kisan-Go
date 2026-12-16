@@ -57,7 +57,7 @@ export default function DriverCustomers({ me, onAccessRemoved, activeTab, onTabC
         {loading && <Spinner />}
         {!loading && !error && customers.length === 0 && <EmptyCard title={t('noCustomers')} sub={t('noCustomersSub')} />}
         {!loading && customers.length > 0 && filtered.length === 0 && (
-          <p className="py-10 text-center text-sm font-semibold text-muted">{t('noSearchMatch', { q: search })}</p>
+          <p className="py-10 text-center text-sm font-medium text-muted">{t('noSearchMatch', { q: search })}</p>
         )}
 
         {!loading && filtered.length > 0 && (
@@ -66,12 +66,12 @@ export default function DriverCustomers({ me, onAccessRemoved, activeTab, onTabC
               <div key={c.id} className="flex items-center gap-3 border-b border-divider py-2.5 pl-3.5 pr-2.5 last:border-b-0">
                 <Avatar name={c.name} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-base font-bold text-ink">{c.name}</p>
+                  <p className="truncate text-base font-semibold text-ink">{c.name}</p>
                   <p className="text-[13px] font-medium text-muted">{formatPhone(c.phone)}</p>
                 </div>
                 <button
                   onClick={() => onStartJob(c)}
-                  className="flex min-h-11 items-center gap-1.5 rounded-[14px] bg-primary pl-3 pr-3.5 text-sm font-bold text-white active:scale-95"
+                  className="flex min-h-11 items-center gap-1.5 rounded-[14px] bg-primary pl-3 pr-3.5 text-sm font-semibold text-white active:scale-95"
                 >
                   <Play size={14} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                   {t('startWork')}
@@ -149,15 +149,15 @@ function AddCustomerSheet({ onClose, onAdded, onUseExisting, onAccessRemoved }) 
     <Sheet title={t('newCustomer')} onClose={onClose}>
       {existing ? (
         <div className="flex flex-col gap-3">
-          <p className="text-lg font-bold text-ink">{t('customerExistsUse', { name: existing.name })}</p>
+          <p className="text-lg font-semibold text-ink">{t('customerExistsUse', { name: existing.name })}</p>
           <p className="text-sm font-medium text-muted">{formatPhone(existing.phone)}</p>
           <div className="mt-2 flex gap-2.5">
-            <button onClick={() => setExisting(null)} className="min-h-[58px] flex-1 rounded-[18px] bg-mint-50 text-base font-bold text-ink">
+            <button onClick={() => setExisting(null)} className="min-h-[58px] flex-1 rounded-[18px] bg-mint-50 text-base font-semibold text-ink">
               {t('cancel')}
             </button>
             <button
               onClick={() => onUseExisting(existing)}
-              className="min-h-[58px] flex-1 rounded-[18px] bg-primary text-base font-extrabold text-white shadow-green"
+              className="min-h-[58px] flex-1 rounded-[18px] bg-primary text-base font-bold text-white shadow-green"
             >
               {t('useThisCustomer')}
             </button>
@@ -175,7 +175,7 @@ function AddCustomerSheet({ onClose, onAdded, onUseExisting, onAccessRemoved }) 
             autoFocus
           />
           <PhoneField id="new-customer-phone" label={t('phoneLabel')} value={phone} onChange={setPhone} />
-          {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
+          {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>}
           <PrimaryButton type="submit" disabled={saving}>
             {saving ? t('savingProfile') : t('save')}
           </PrimaryButton>

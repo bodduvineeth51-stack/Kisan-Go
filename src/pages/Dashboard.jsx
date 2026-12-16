@@ -89,7 +89,7 @@ export default function Dashboard({ owner, activeTab, onTabChange, onOpenCustome
           <EmptyCard title={t('noCustomers')} sub={t('noCustomersSub')} />
         )}
         {!loading && customers.length > 0 && filtered.length === 0 && (
-          <p className="py-10 text-center text-sm font-semibold text-muted">
+          <p className="py-10 text-center text-sm font-medium text-muted">
             {search ? t('noSearchMatch', { q: search }) : t('noFilterMatch')}
           </p>
         )}
@@ -137,7 +137,7 @@ export function CustomerRow({ customer, due = 0, billed = 0, work = [], onClick 
     >
       <Avatar name={customer.name} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-bold">{customer.name}</span>
+        <span className="block truncate text-base font-semibold">{customer.name}</span>
         {work.length > 0 ? (
           <span className="flex items-center gap-1 text-[13px] font-medium text-muted">
             <Tractor size={14} strokeWidth={2.2} className="shrink-0 text-primary" aria-hidden="true" />
@@ -148,7 +148,7 @@ export function CustomerRow({ customer, due = 0, billed = 0, work = [], onClick 
         )}
       </span>
       {due > 0 ? (
-        <span className="shrink-0 text-base font-extrabold text-due">{formatMoney(due)}</span>
+        <span className="shrink-0 text-base font-bold text-due">{formatMoney(due)}</span>
       ) : billed > 0 ? (
         <Chip small className="shrink-0">
           <Check size={12} strokeWidth={3.2} aria-hidden="true" />

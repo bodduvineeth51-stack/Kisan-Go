@@ -29,7 +29,7 @@ export function LoginHero({ compact = false }) {
       </div>
       <div>
         <Wordmark className={`block leading-none ${compact ? 'text-[32px] tracking-[-1.2px]' : 'text-[42px] tracking-[-1.5px]'}`} />
-        <p className="mt-2 text-base font-semibold text-mint-ink">{t('tagline')}</p>
+        <p className="mt-2 text-base font-medium text-mint-ink">{t('tagline')}</p>
       </div>
       <svg viewBox="0 0 342 96" preserveAspectRatio="none" aria-hidden="true" className={`-mx-6 block w-[calc(100%+48px)] ${compact ? 'h-12' : 'h-20'}`}>
         <path d="M0 72 Q90 44 171 62 T342 52 V96 H0z" className="fill-circle-2" />
@@ -135,7 +135,7 @@ export default function Login() {
   }
 
   const errorBox = error && (
-    <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>
+    <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>
   )
 
   return (
@@ -146,7 +146,7 @@ export default function Login() {
         {step === 'phone' && (
           <form className="flex flex-1 flex-col gap-[22px] px-6 pb-6 pt-7" onSubmit={handleSendOtp}>
             {invitedPhone && (
-              <p className="rounded-2xl bg-mint-100 px-4 py-3 text-sm font-semibold text-primary">{t('inviteBanner')}</p>
+              <p className="rounded-2xl bg-mint-100 px-4 py-3 text-sm font-medium text-primary">{t('inviteBanner')}</p>
             )}
             <PhoneField
               id="phone"
@@ -178,7 +178,7 @@ export default function Login() {
               value={otp}
               disabled={loading}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-              inputClassName="text-center text-[26px]! font-extrabold! tracking-[10px]"
+              inputClassName="text-center text-[26px]! font-bold! tracking-[10px]"
             />
             {errorBox}
             <div className="flex items-center justify-between gap-3">
@@ -186,7 +186,7 @@ export default function Login() {
                 type="button"
                 disabled={loading}
                 onClick={backToPhone}
-                className="min-h-11 text-sm font-bold text-muted"
+                className="min-h-11 text-sm font-semibold text-muted"
               >
                 {t('changePhone')}
               </button>
@@ -194,7 +194,7 @@ export default function Login() {
                 type="button"
                 disabled={loading || resendIn > 0}
                 onClick={handleSendOtp}
-                className="min-h-11 rounded-xl bg-mint-50 px-3 text-sm font-bold text-primary disabled:bg-transparent disabled:text-muted"
+                className="min-h-11 rounded-xl bg-mint-50 px-3 text-sm font-semibold text-primary disabled:bg-transparent disabled:text-muted"
               >
                 {resendIn > 0 ? t('resendIn', { n: resendIn }) : t('resendOtp')}
               </button>

@@ -34,7 +34,7 @@ export function useTrans() {
 export function LangToggle() {
   const { lang, setLang } = useLang()
   const label = translations[lang]?.changeLanguage ?? translations.en.changeLanguage
-  const part = (code) => (lang === code ? 'font-extrabold text-primary' : 'font-semibold text-muted')
+  const part = (code) => (lang === code ? 'font-bold text-primary' : 'font-medium text-muted')
   return (
     <button
       onClick={() => setLang(lang === 'en' ? 'te' : 'en')}

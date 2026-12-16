@@ -49,7 +49,7 @@ export function FilterPills({ options, value, onChange }) {
             onClick={() => onChange(id)}
             aria-pressed={on}
             className={`h-11 shrink-0 rounded-[22px] px-4 text-sm ${
-              on ? 'bg-primary font-bold text-white shadow-pill' : 'bg-surface font-semibold text-ink shadow-pill-off'
+              on ? 'bg-primary font-semibold text-white shadow-pill' : 'bg-surface font-medium text-ink shadow-pill-off'
             }`}
           >
             {label}

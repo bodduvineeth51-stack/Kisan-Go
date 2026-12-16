@@ -144,7 +144,7 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
       aria-label={label}
       value={value}
       onChange={e => set(e.target.value)}
-      className={`h-11 rounded-xl border-2 px-2 text-base font-bold text-ink outline-none focus:border-primary-bright ${
+      className={`h-11 rounded-xl border-2 px-2 text-base font-semibold text-ink outline-none focus:border-primary-bright ${
         value ? 'border-border bg-surface' : 'border-due-bar bg-due-bg'
       }`}
     />
@@ -163,7 +163,7 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
 
         {/* Header */}
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="text-[22px] font-extrabold tracking-[-0.5px] text-ink">{t('voiceEntryTitle')}</h2>
+          <h2 className="text-[22px] font-bold tracking-[-0.5px] text-ink">{t('voiceEntryTitle')}</h2>
           <div className="flex items-center gap-2">
             {/* Speech language — separate from the app display language */}
             <div className="flex h-11 items-center gap-1 rounded-[22px] bg-mint-50 p-1">
@@ -173,7 +173,7 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
                   onClick={() => setSpeechLang(code)}
                   aria-pressed={speechLang === code}
                   className={`h-9 rounded-[18px] px-3 text-sm ${
-                    speechLang === code ? 'bg-primary font-extrabold text-white' : 'font-semibold text-muted'
+                    speechLang === code ? 'bg-primary font-bold text-white' : 'font-medium text-muted'
                   }`}
                 >
                   {label}
@@ -195,7 +195,7 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
           {!supported && (
             <div className="flex flex-col items-center gap-2 rounded-[18px] bg-amber-bg px-5 py-6 text-center">
               <Globe size={36} strokeWidth={2} className="text-amber" aria-hidden="true" />
-              <p className="text-base font-extrabold text-amber">{t('chromeRequired')}</p>
+              <p className="text-base font-bold text-amber">{t('chromeRequired')}</p>
               <p className="text-sm font-medium text-amber">{t('chromeMsg')}</p>
             </div>
           )}
@@ -205,13 +205,13 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
               {/* Job context */}
               <div className="flex items-center gap-2 rounded-2xl bg-mint-50 px-4 py-2.5">
                 <span className="text-sm font-medium text-muted">{t('jobFor')}</span>
-                <span className="text-base font-bold text-ink">{customer.name}</span>
+                <span className="text-base font-semibold text-ink">{customer.name}</span>
               </div>
 
               {phase !== 'done' && !heardText && (
                 <div className="text-center">
                   <p className="text-sm font-medium text-muted">{t('voiceHint')}</p>
-                  <p className="mt-1 text-sm font-bold text-ink">{t('voiceExample')}</p>
+                  <p className="mt-1 text-sm font-semibold text-ink">{t('voiceExample')}</p>
                 </div>
               )}
 
@@ -234,10 +234,10 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
               </div>
 
               {phase === 'listening' && (
-                <p className="animate-pulse text-center text-sm font-bold text-danger">{t('listeningLabel')}</p>
+                <p className="animate-pulse text-center text-sm font-semibold text-danger">{t('listeningLabel')}</p>
               )}
               {phase === 'done' && (
-                <p className="text-center text-xs font-semibold text-muted">{t('tapToReRecord')}</p>
+                <p className="text-center text-xs font-medium text-muted">{t('tapToReRecord')}</p>
               )}
 
               {interim && (
@@ -245,27 +245,27 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
               )}
 
               {micError && (
-                <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{micError}</p>
+                <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{micError}</p>
               )}
 
               {/* Result + editable fields */}
               {phase === 'done' && heardText && (
                 <div className="flex flex-col gap-3">
                   <div className="rounded-2xl bg-mint-50 px-4 py-3">
-                    <p className="mb-1 text-xs font-extrabold text-muted">{t('heardLabel')}</p>
-                    <p className="text-sm font-semibold text-ink">"{heardText}"</p>
+                    <p className="mb-1 text-xs font-bold text-muted">{t('heardLabel')}</p>
+                    <p className="text-sm font-medium text-ink">"{heardText}"</p>
                   </div>
 
                   {parsed?.customer && parsed.customer.id !== customer.id && (
-                    <p className="rounded-2xl bg-amber-bg px-4 py-3 text-sm font-semibold text-amber">
+                    <p className="rounded-2xl bg-amber-bg px-4 py-3 text-sm font-medium text-amber">
                       {t('customerMismatch', { heard: parsed.customer.name, customer: customer.name })}
                     </p>
                   )}
 
                   <div className="overflow-hidden rounded-[22px] bg-surface shadow-card">
-                    <p className="border-b border-divider px-4 py-3 text-sm font-extrabold text-ink">{t('confirmEditLabel')}</p>
+                    <p className="border-b border-divider px-4 py-3 text-sm font-bold text-ink">{t('confirmEditLabel')}</p>
                     <div className="border-b border-divider px-4 py-3">
-                      <p className="mb-2 text-xs font-bold text-muted">{t('vehicleLabel')}</p>
+                      <p className="mb-2 text-xs font-semibold text-muted">{t('vehicleLabel')}</p>
                       <div className="flex flex-wrap gap-2">
                         {vehicleTypes.map(v => {
                           const on = confirmVehicle?.type === v.type
@@ -275,7 +275,7 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
                               onClick={() => setConfirmVehicle(v)}
                               aria-pressed={on}
                               className={`min-h-11 rounded-2xl border-2 px-3.5 text-sm ${
-                                on ? 'border-primary-bright bg-mint-100 font-extrabold text-primary' : 'border-border bg-field font-semibold text-ink'
+                                on ? 'border-primary-bright bg-mint-100 font-bold text-primary' : 'border-border bg-field font-medium text-ink'
                               }`}
                             >
                               {v.type}
@@ -284,24 +284,24 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
                         })}
                       </div>
                       {!parsed?.vehicle && (
-                        <p className="mt-2 text-xs font-semibold text-due">{t('vehicleNotDetected')}</p>
+                        <p className="mt-2 text-xs font-medium text-due">{t('vehicleNotDetected')}</p>
                       )}
                     </div>
                     <div className="flex items-center justify-between border-b border-divider px-4 py-2.5">
-                      <p className="text-sm font-bold text-ink">{t('startTimeLabel')}</p>
+                      <p className="text-sm font-semibold text-ink">{t('startTimeLabel')}</p>
                       {timeInput(startTime, setStartTime, t('startTimeLabel'))}
                     </div>
                     <div className="flex items-center justify-between px-4 py-2.5">
-                      <p className="text-sm font-bold text-ink">{t('stopTimeLabel')}</p>
+                      <p className="text-sm font-semibold text-ink">{t('stopTimeLabel')}</p>
                       {timeInput(stopTime, setStopTime, t('stopTimeLabel'))}
                     </div>
                     {(!parsed?.start || !parsed?.stop) && (
-                      <p className="px-4 pb-3 text-xs font-semibold text-due">{t('timeNotDetected')}</p>
+                      <p className="px-4 pb-3 text-xs font-medium text-due">{t('timeNotDetected')}</p>
                     )}
                   </div>
 
                   {startTime && stopTime && !timeValid && (
-                    <p className="text-center text-sm font-semibold text-danger">{t('stopAfterStartWarn')}</p>
+                    <p className="text-center text-sm font-medium text-danger">{t('stopAfterStartWarn')}</p>
                   )}
                 </div>
               )}
@@ -310,7 +310,7 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
               <div className="flex gap-2.5 pt-1">
                 <button
                   onClick={onClose}
-                  className="min-h-[58px] flex-1 rounded-[18px] bg-mint-50 text-base font-bold text-ink"
+                  className="min-h-[58px] flex-1 rounded-[18px] bg-mint-50 text-base font-semibold text-ink"
                 >
                   {t('cancel')}
                 </button>
@@ -318,7 +318,7 @@ export default function VoiceEntry({ customer, vehicleTypes, onConfirm, onClose 
                   <button
                     onClick={handleConfirm}
                     disabled={!timeValid || !confirmVehicle}
-                    className="flex min-h-[58px] flex-1 items-center justify-center gap-2 rounded-[18px] bg-primary text-base font-extrabold text-white shadow-green active:scale-[0.98] disabled:opacity-40"
+                    className="flex min-h-[58px] flex-1 items-center justify-center gap-2 rounded-[18px] bg-primary text-base font-bold text-white shadow-green active:scale-[0.98] disabled:opacity-40"
                   >
                     <Check size={20} strokeWidth={3} aria-hidden="true" />
                     {t('addSessionBtn')}

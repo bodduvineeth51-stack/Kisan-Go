@@ -45,19 +45,19 @@ export default function DriverDashboard({ me, onAccessRemoved, activeTab, onTabC
 
         <div>
           <p className="text-sm font-medium text-muted">{dateLabel}</p>
-          <h1 className="mt-0.5 break-words text-[26px] font-extrabold leading-[1.15] tracking-[-0.6px]">{t('namaste', { name: me.name })}</h1>
-          <p className="mt-0.5 text-sm font-semibold text-muted">{t('driverForBusiness', { business: me.business_name ?? '' })}</p>
+          <h1 className="mt-0.5 break-words text-[26px] font-bold leading-[1.15] tracking-[-0.6px]">{t('namaste', { name: me.name })}</h1>
+          <p className="mt-0.5 text-sm font-medium text-muted">{t('driverForBusiness', { business: me.business_name ?? '' })}</p>
         </div>
 
         {/* Today's work */}
         <div className="flex flex-col gap-1 rounded-[24px] bg-primary p-5 text-white shadow-hero">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-white/80">{t('hoursToday')}</span>
-            <span className="text-[13px] font-semibold text-white/80">
+            <span className="text-sm font-medium text-white/80">{t('hoursToday')}</span>
+            <span className="text-[13px] font-medium text-white/80">
               {blank ? '—' : t(todayJobs.length === 1 ? 'jobCount' : 'jobsCount', { n: todayJobs.length })}
             </span>
           </div>
-          <div className="text-[40px] font-extrabold leading-tight tracking-[-1.2px]">{blank ? '—' : formatHours(hours)}</div>
+          <div className="text-[40px] font-bold leading-tight tracking-[-1.2px]">{blank ? '—' : formatHours(hours)}</div>
         </div>
 
         {/* Start work */}
@@ -69,13 +69,13 @@ export default function DriverDashboard({ me, onAccessRemoved, activeTab, onTabC
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white">
             <Play size={18} fill="currentColor" strokeWidth={0} aria-hidden="true" />
           </span>
-          <span className="text-xl font-extrabold tracking-[-0.3px]">{t('startWork')}</span>
+          <span className="text-xl font-bold tracking-[-0.3px]">{t('startWork')}</span>
         </button>
 
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-lg font-extrabold tracking-[-0.3px]">{t('recentJobs')}</h2>
-            <button onClick={() => onTabChange('myjobs')} className="min-h-11 px-1 text-sm font-bold text-primary">{t('seeAll')}</button>
+            <h2 className="text-lg font-bold tracking-[-0.3px]">{t('recentJobs')}</h2>
+            <button onClick={() => onTabChange('myjobs')} className="min-h-11 px-1 text-sm font-semibold text-primary">{t('seeAll')}</button>
           </div>
           {error && <ErrorCard onRetry={() => setAttempt(n => n + 1)} />}
           {loading && <Spinner />}
@@ -86,7 +86,7 @@ export default function DriverDashboard({ me, onAccessRemoved, activeTab, onTabC
                 <div key={job.id} className="flex items-center gap-3 border-b border-divider px-3.5 py-2.5 last:border-b-0">
                   <DateTile iso={job.created_at} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-base font-bold">{job.customer_name}</span>
+                    <span className="block truncate text-base font-semibold">{job.customer_name}</span>
                     <span className="block text-[13px] font-medium text-muted">{job.vehicle_type} · {formatHours(job.total_hours)}</span>
                   </span>
                 </div>

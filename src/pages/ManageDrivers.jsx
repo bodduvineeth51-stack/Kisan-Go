@@ -64,7 +64,7 @@ function AddDriverSheet({ onClose, onSaved }) {
           autoFocus
         />
         <PhoneField id="driver-phone" label={t('driverPhoneLabel')} hint={t('addDriverHint')} value={phone} onChange={setPhone} />
-        {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
+        {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>}
         <PrimaryButton type="submit" disabled={saving}>
           {saving ? t('savingProfile') : t('addDriver')}
         </PrimaryButton>
@@ -82,7 +82,7 @@ function ShareLinkSheet({ driver, ownerName, onClose }) {
 
   if (!link) return (
     <Sheet title={t('sendAccessLinkTitle', { name: driver.name })} onClose={onClose}>
-      <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-due">{t('inviteUrlUnavailable')}</p>
+      <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-due">{t('inviteUrlUnavailable')}</p>
     </Sheet>
   )
 
@@ -99,17 +99,17 @@ function ShareLinkSheet({ driver, ownerName, onClose }) {
   return (
     <Sheet title={t('sendAccessLinkTitle', { name: driver.name })} onClose={onClose}>
       <p className="text-base font-medium text-muted">{t('sendAccessLinkBody')}</p>
-      <p className="mt-3 break-all rounded-2xl bg-mint-50 px-4 py-3 text-sm font-semibold text-ink">{link}</p>
+      <p className="mt-3 break-all rounded-2xl bg-mint-50 px-4 py-3 text-sm font-medium text-ink">{link}</p>
       <a
         href={whatsappUrl(driver.phone, message)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 flex min-h-16 items-center justify-center gap-2.5 rounded-[20px] bg-primary text-xl font-extrabold text-white shadow-green active:scale-[0.98]"
+        className="mt-4 flex min-h-16 items-center justify-center gap-2.5 rounded-[20px] bg-primary text-xl font-bold text-white shadow-green active:scale-[0.98]"
       >
         <MessageCircle size={22} strokeWidth={2.4} aria-hidden="true" />
         {t('sendLinkWhatsApp')}
       </a>
-      <button onClick={copy} className="mt-2.5 min-h-[52px] w-full rounded-[18px] bg-mint-50 text-base font-bold text-primary">
+      <button onClick={copy} className="mt-2.5 min-h-[52px] w-full rounded-[18px] bg-mint-50 text-base font-semibold text-primary">
         {copied ? t('linkCopied') : t('copyLink')}
       </button>
     </Sheet>
@@ -133,15 +133,15 @@ function RevokeSheet({ driver, onClose, onRevoked }) {
   return (
     <Sheet title={t('revokeTitle', { name: driver.name })} onClose={onClose}>
       <p className="text-base font-medium text-muted">{t('revokeBody')}</p>
-      {error && <p role="alert" className="mt-3 rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>}
       <div className="mt-5 flex gap-3">
-        <button onClick={onClose} className="min-h-[58px] flex-1 rounded-[18px] bg-mint-50 text-base font-bold text-ink">
+        <button onClick={onClose} className="min-h-[58px] flex-1 rounded-[18px] bg-mint-50 text-base font-semibold text-ink">
           {t('cancel')}
         </button>
         <button
           onClick={revoke}
           disabled={busy}
-          className="min-h-[58px] flex-1 rounded-[18px] bg-danger text-base font-extrabold text-white shadow-danger disabled:opacity-60"
+          className="min-h-[58px] flex-1 rounded-[18px] bg-danger text-base font-bold text-white shadow-danger disabled:opacity-60"
         >
           {busy ? t('savingProfile') : t('revokeConfirm')}
         </button>
@@ -215,7 +215,7 @@ export default function ManageDrivers({ owner, activeTab, onTabChange }) {
                 <Avatar name={d.name} />
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-1.5">
-                    <span className="truncate text-base font-bold text-ink">{d.name}</span>
+                    <span className="truncate text-base font-semibold text-ink">{d.name}</span>
                     {d.status !== 'active' && <Chip small tone={STATUS_TONE[d.status]} className="shrink-0">{t(`status_${d.status}`)}</Chip>}
                   </p>
                   <p className="truncate text-[13px] font-medium text-muted">{formatPhone(d.phone)}</p>
@@ -224,7 +224,7 @@ export default function ManageDrivers({ owner, activeTab, onTabChange }) {
                   <button
                     onClick={() => restore(d)}
                     disabled={restoringId === d.id}
-                    className="min-h-11 rounded-[14px] bg-mint-100 px-3.5 text-sm font-bold text-primary disabled:opacity-60"
+                    className="min-h-11 rounded-[14px] bg-mint-100 px-3.5 text-sm font-semibold text-primary disabled:opacity-60"
                   >
                     {t('restoreDriver')}
                   </button>
@@ -239,7 +239,7 @@ export default function ManageDrivers({ owner, activeTab, onTabChange }) {
                     </button>
                     <button
                       onClick={() => setRevoking(d)}
-                      className="min-h-11 rounded-[14px] px-2.5 text-sm font-bold text-due"
+                      className="min-h-11 rounded-[14px] px-2.5 text-sm font-semibold text-due"
                     >
                       {t('revokeDriver')}
                     </button>

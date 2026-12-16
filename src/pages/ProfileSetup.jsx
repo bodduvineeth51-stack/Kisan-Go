@@ -62,14 +62,14 @@ export default function ProfileSetup({ user, onComplete, onBack }) {
           <button
             type="button"
             onClick={onBack}
-            className="-ml-1 flex min-h-11 items-center gap-1 self-start text-sm font-bold text-muted"
+            className="-ml-1 flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-muted"
           >
             <ChevronLeft size={20} strokeWidth={2.4} aria-hidden="true" />
             {t('changePhone')}
           </button>
 
           <div>
-            <h1 className="text-[28px] font-extrabold leading-[1.15] tracking-[-0.8px]">{t('profileTitle')}</h1>
+            <h1 className="text-[28px] font-bold leading-[1.15] tracking-[-0.8px]">{t('profileTitle')}</h1>
             <p className="mt-1 text-base font-medium text-muted">{t('profileSub')}</p>
           </div>
 
@@ -105,8 +105,8 @@ export default function ProfileSetup({ user, onComplete, onBack }) {
                 return (
                   <div key={type} className="flex flex-col gap-2 rounded-[18px] border-2 border-border bg-mint-50 px-4 py-3 focus-within:border-primary-bright">
                     <label htmlFor={`rate-${type}`} className="flex items-center gap-3">
-                      <span className="min-w-0 flex-1 truncate text-base font-bold text-ink">{type}</span>
-                      <span className="text-base font-bold text-primary">₹</span>
+                      <span className="min-w-0 flex-1 truncate text-base font-semibold text-ink">{type}</span>
+                      <span className="text-base font-semibold text-primary">₹</span>
                       <input
                         id={`rate-${type}`}
                         type="number"
@@ -115,11 +115,11 @@ export default function ProfileSetup({ user, onComplete, onBack }) {
                         placeholder={t('ratePlaceholder')}
                         value={rates[type] ?? ''}
                         onChange={(e) => setRates((prev) => ({ ...prev, [type]: e.target.value }))}
-                        className="h-11 w-28 rounded-xl bg-surface px-3 text-right text-[17px] font-bold text-ink outline-none"
+                        className="h-11 w-28 rounded-xl bg-surface px-3 text-right text-[17px] font-semibold text-ink outline-none"
                       />
                     </label>
                     <div className="flex items-center gap-2">
-                      <span className="flex-1 text-sm font-semibold text-muted">{t('howMany')}</span>
+                      <span className="flex-1 text-sm font-medium text-muted">{t('howMany')}</span>
                       <button
                         type="button"
                         onClick={() => changeCount(type, -1)}
@@ -129,7 +129,7 @@ export default function ProfileSetup({ user, onComplete, onBack }) {
                       >
                         <Minus size={18} strokeWidth={2.6} aria-hidden="true" />
                       </button>
-                      <span className="w-6 text-center text-lg font-extrabold tabular-nums" aria-live="polite">{count}</span>
+                      <span className="w-6 text-center text-lg font-bold tabular-nums" aria-live="polite">{count}</span>
                       <button
                         type="button"
                         onClick={() => changeCount(type, 1)}
@@ -149,7 +149,7 @@ export default function ProfileSetup({ user, onComplete, onBack }) {
             </div>
           )}
 
-          {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
+          {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>}
 
           <PrimaryButton type="submit" disabled={loading} arrow={!loading}>
             {loading ? t('savingProfile') : t('saveProfile')}

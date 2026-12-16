@@ -44,11 +44,11 @@ function InstallBanner() {
   return (
     <div className="fixed inset-x-3 top-[calc(12px+env(safe-area-inset-top))] z-50 mx-auto flex max-w-lg items-center gap-3 rounded-3xl bg-surface p-3 shadow-nav">
       <LogoMark size={40} />
-      <p className="min-w-0 flex-1 text-sm font-bold text-ink">{t('installTitle')}</p>
-      <button onClick={() => setDismissed(true)} className="min-h-11 shrink-0 px-2 text-sm font-bold text-muted">
+      <p className="min-w-0 flex-1 text-sm font-semibold text-ink">{t('installTitle')}</p>
+      <button onClick={() => setDismissed(true)} className="min-h-11 shrink-0 px-2 text-sm font-semibold text-muted">
         {t('notNow')}
       </button>
-      <button onClick={install} className="min-h-11 shrink-0 rounded-2xl bg-primary px-4 text-sm font-extrabold text-white shadow-green">
+      <button onClick={install} className="min-h-11 shrink-0 rounded-2xl bg-primary px-4 text-sm font-bold text-white shadow-green">
         {t('install')}
       </button>
     </div>
@@ -67,15 +67,15 @@ function Loading() {
   )
 }
 
-const PRIMARY = 'min-h-[58px] rounded-[18px] bg-primary px-4 text-lg font-extrabold text-white shadow-green active:scale-[0.98]'
-const SECONDARY = 'min-h-[52px] rounded-[18px] bg-mint-50 px-4 text-base font-bold text-primary'
+const PRIMARY = 'min-h-[58px] rounded-[18px] bg-primary px-4 text-lg font-bold text-white shadow-green active:scale-[0.98]'
+const SECONDARY = 'min-h-[52px] rounded-[18px] bg-mint-50 px-4 text-base font-semibold text-primary'
 
 function CenteredMessage({ title, body, actions }) {
   return (
     <div className="flex min-h-svh items-center justify-center px-5">
       <div className="flex w-full max-w-sm flex-col items-center rounded-[26px] bg-surface p-7 text-center shadow-raised">
         <LogoMark size={52} className="mb-4" />
-        <h1 className="text-[22px] font-extrabold leading-tight tracking-[-0.4px] text-ink">{title}</h1>
+        <h1 className="text-[22px] font-bold leading-tight tracking-[-0.4px] text-ink">{title}</h1>
         {body && <p className="mt-2 text-base font-medium text-muted">{body}</p>}
         <div className="mt-6 flex w-full flex-col gap-2.5">{actions}</div>
       </div>
@@ -136,7 +136,7 @@ function InviteNotFound({ phone, invitedPhone, onRetry, onSignOut, onOwnerSignup
           {/* Wrong number: checking again can't help, logging out can. */}
           {mismatch ? signOutBtn(primary) : retryBtn(primary)}
           {mismatch ? retryBtn(secondary) : signOutBtn(secondary)}
-          <button onClick={onOwnerSignup} className="min-h-11 text-sm font-bold text-muted underline">
+          <button onClick={onOwnerSignup} className="min-h-11 text-sm font-semibold text-muted underline">
             {t('iAmOwner')}
           </button>
         </>
@@ -153,7 +153,7 @@ function RoleError({ onRetry, onSignOut }) {
       actions={
         <>
           <button onClick={onRetry} className={PRIMARY}>{t('retry')}</button>
-          <button onClick={onSignOut} className="min-h-12 text-base font-bold text-muted">
+          <button onClick={onSignOut} className="min-h-12 text-base font-semibold text-muted">
             {t('signOut')}
           </button>
         </>

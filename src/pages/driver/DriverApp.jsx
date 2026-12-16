@@ -72,8 +72,8 @@ export default function DriverApp({ me, phone, onSignOut, onAccessRemoved, onSwi
 
   const shared = { me: profile, onSignOut, onAccessRemoved: removed, activeTab: tab, onTabChange: setTab }
   return <>
-    {error && <div role="alert" className="bg-due-bg p-3 text-center text-sm font-semibold text-due">{t('driverRefreshFailed')} <button onClick={refresh} className="min-h-11 px-2 underline">{t('retry')}</button></div>}
-    {starting && <p role="status" className="bg-mint-100 p-3 text-center font-semibold text-primary">{t('loading')}</p>}
+    {error && <div role="alert" className="bg-due-bg p-3 text-center text-sm font-medium text-due">{t('driverRefreshFailed')} <button onClick={refresh} className="min-h-11 px-2 underline">{t('retry')}</button></div>}
+    {starting && <p role="status" className="bg-mint-100 p-3 text-center font-medium text-primary">{t('loading')}</p>}
     {tab === 'home' && <DriverDashboard {...shared} />}
     {tab === 'myjobs' && <MyJobs {...shared} />}
     {tab === 'profile' && <DriverProfile {...shared} phone={phone} onSwitchToOwner={onSwitchToOwner} />}

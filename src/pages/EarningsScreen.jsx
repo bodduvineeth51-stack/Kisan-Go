@@ -81,7 +81,7 @@ export default function EarningsScreen({ owner, activeTab, onTabChange, onOpenCu
               role="tab"
               aria-selected={period === id}
               onClick={() => setPeriod(id)}
-              className={`h-11 rounded-[14px] text-sm ${period === id ? 'bg-primary font-bold text-white' : 'font-semibold text-muted'}`}
+              className={`h-11 rounded-[14px] text-sm ${period === id ? 'bg-primary font-semibold text-white' : 'font-medium text-muted'}`}
             >
               {t(key)}
             </button>
@@ -93,24 +93,24 @@ export default function EarningsScreen({ owner, activeTab, onTabChange, onOpenCu
         {/* Total earned */}
         <div className="flex flex-col gap-3 rounded-[24px] bg-primary p-5 text-white shadow-hero">
           <div>
-            <p className="text-sm font-semibold text-white/80">{t('totalEarned')}</p>
-            <p className="text-[40px] font-extrabold leading-tight tracking-[-1.2px]">{loading ? '…' : formatMoney(totals.earned)}</p>
+            <p className="text-sm font-medium text-white/80">{t('totalEarned')}</p>
+            <p className="text-[40px] font-bold leading-tight tracking-[-1.2px]">{loading ? '…' : formatMoney(totals.earned)}</p>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-white/20">
             <div className="h-full rounded-full bg-lime" style={{ width: `${paidPct}%` }} />
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-2xl bg-white/[0.12] px-3 py-2.5">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-white/80">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-white/80">
                 <span className="h-2 w-2 rounded-full bg-lime" />{t('collectedLabel')}
               </p>
-              <p className="text-xl font-extrabold">{formatMoney(totals.collected)}</p>
+              <p className="text-xl font-bold">{formatMoney(totals.collected)}</p>
             </div>
             <div className="rounded-2xl bg-surface px-3 py-2.5 text-due">
-              <p className="flex items-center gap-1.5 text-xs font-semibold">
+              <p className="flex items-center gap-1.5 text-xs font-medium">
                 <span className="h-2 w-2 rounded-full bg-due-bar" />{t('pendingLabel')}
               </p>
-              <p className="text-xl font-extrabold">{formatMoney(totals.pending)}</p>
+              <p className="text-xl font-bold">{formatMoney(totals.pending)}</p>
             </div>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function EarningsScreen({ owner, activeTab, onTabChange, onOpenCu
         {/* By vehicle */}
         {!loading && !error && (
           <div className="flex flex-col gap-2">
-            <h2 className="text-[17px] font-extrabold">{t('byVehicle')}</h2>
+            <h2 className="text-[17px] font-bold">{t('byVehicle')}</h2>
             <div className="overflow-hidden rounded-[20px] bg-surface shadow-card">
               {vehicles.map((v) => (
                 <div key={v.name} className="flex items-center gap-3 border-b border-divider px-3.5 py-3 last:border-b-0">
@@ -126,12 +126,12 @@ export default function EarningsScreen({ owner, activeTab, onTabChange, onOpenCu
                     <Tractor size={20} strokeWidth={2.2} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[15px] font-bold">{v.name}</span>
+                    <span className="block truncate text-[15px] font-semibold">{v.name}</span>
                     <span className="block text-xs font-medium text-muted">
                       {v.jobs ? `${t(v.jobs === 1 ? 'jobCount' : 'jobsCount', { n: v.jobs })} · ${formatHours(v.hours)}` : t('noVehicleWork')}
                     </span>
                   </span>
-                  <span className={`text-[15px] font-extrabold ${v.jobs ? 'text-ink' : 'text-muted'}`}>{formatMoney(v.amount)}</span>
+                  <span className={`text-[15px] font-bold ${v.jobs ? 'text-ink' : 'text-muted'}`}>{formatMoney(v.amount)}</span>
                 </div>
               ))}
             </div>
@@ -140,10 +140,10 @@ export default function EarningsScreen({ owner, activeTab, onTabChange, onOpenCu
 
         {/* Who owes the most */}
         <div className="flex flex-col gap-2">
-          <h2 className="text-[17px] font-extrabold">{t('whoOwesMost')}</h2>
+          <h2 className="text-[17px] font-bold">{t('whoOwesMost')}</h2>
           {loading && <Spinner />}
           {!loading && !error && owers.length === 0 && (
-            <p className="rounded-[18px] bg-surface px-4 py-6 text-center text-sm font-semibold text-muted shadow-card">{t('allPaidMsg')}</p>
+            <p className="rounded-[18px] bg-surface px-4 py-6 text-center text-sm font-medium text-muted shadow-card">{t('allPaidMsg')}</p>
           )}
           {!loading && owers.length > 0 && (
             <div className="overflow-hidden rounded-[20px] bg-surface shadow-card">
@@ -155,10 +155,10 @@ export default function EarningsScreen({ owner, activeTab, onTabChange, onOpenCu
                     <button onClick={() => onOpenCustomer(customer)} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 text-left text-ink">
                       <Avatar name={customer.name} size="sm" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[15px] font-bold">{customer.name}</span>
+                        <span className="block truncate text-[15px] font-semibold">{customer.name}</span>
                         <span className="block text-xs font-medium text-muted">{t('waitingDays', { n: days })}</span>
                       </span>
-                      <span className="text-[15px] font-extrabold text-due">{formatMoney(due)}</span>
+                      <span className="text-[15px] font-bold text-due">{formatMoney(due)}</span>
                     </button>
                     <a
                       href={whatsappUrl(customer.phone, msg) ?? undefined}

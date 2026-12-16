@@ -11,7 +11,7 @@ export default function AddButton({ onClick, label, ariaLabel }) {
       <button
         onClick={onClick}
         aria-label={ariaLabel}
-        className="pointer-events-auto flex h-14 items-center gap-1.5 rounded-full bg-primary pl-4 pr-5 text-base font-bold text-white shadow-fab transition-transform active:scale-95"
+        className="pointer-events-auto flex h-14 items-center gap-1.5 rounded-full bg-primary pl-4 pr-5 text-base font-semibold text-white shadow-fab transition-transform active:scale-95"
       >
         <Plus size={22} strokeWidth={2.6} aria-hidden="true" />
         {label ?? t('add')}

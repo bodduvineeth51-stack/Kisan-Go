@@ -53,7 +53,7 @@ export default function OwnerProfile({ owner, onSaved, onSignOut, activeTab, onT
         <form onSubmit={save} className="flex flex-col gap-3.5">
           <fieldset disabled={saving} className="flex min-w-0 flex-col gap-3.5 disabled:opacity-70">
             <Card className="flex flex-col gap-4 p-5">
-              <h2 className="text-lg font-extrabold">{t('basicDetails')}</h2>
+              <h2 className="text-lg font-bold">{t('basicDetails')}</h2>
               <Field
                 id="owner-name"
                 label={t('yourName')}
@@ -64,13 +64,13 @@ export default function OwnerProfile({ owner, onSaved, onSignOut, activeTab, onT
                 onChange={e => { setName(e.target.value); setSaved(false) }}
               />
               <div>
-                <p className="text-[15px] font-bold">{t('phoneLabel')}</p>
-                <p className="mt-1 text-[17px] font-semibold text-muted">{formatPhone(owner.phone)}</p>
+                <p className="text-[15px] font-semibold">{t('phoneLabel')}</p>
+                <p className="mt-1 text-[17px] font-medium text-muted">{formatPhone(owner.phone)}</p>
               </div>
             </Card>
 
             <Card className="flex flex-col gap-4 p-5">
-              <h2 className="text-lg font-extrabold">{t('profileVehicles')}</h2>
+              <h2 className="text-lg font-bold">{t('profileVehicles')}</h2>
               <datalist id="vehicle-suggestions">{VEHICLE_TYPES.map(type => <option key={type} value={type} />)}</datalist>
               {vehicles.map((v, index) => (
                 <div key={index} className="flex flex-col gap-3 rounded-[18px] bg-mint-50 p-4">
@@ -112,16 +112,16 @@ export default function OwnerProfile({ owner, onSaved, onSignOut, activeTab, onT
               ))}
               <button
                 type="button"
-                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] border-2 border-dashed border-mint-200 bg-surface text-base font-bold text-primary"
+                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] border-2 border-dashed border-mint-200 bg-surface text-base font-semibold text-primary"
                 onClick={() => { setVehicles(prev => [...prev, { type: '', hourly_rate: '' }]); setSaved(false) }}
               >
                 <Plus size={20} strokeWidth={2.6} aria-hidden="true" />{t('addVehicle')}
               </button>
             </Card>
           </fieldset>
-          {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
+          {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>}
           {saved && (
-            <p role="status" className="flex items-center gap-2 rounded-2xl bg-mint-100 px-4 py-3 text-sm font-bold text-primary">
+            <p role="status" className="flex items-center gap-2 rounded-2xl bg-mint-100 px-4 py-3 text-sm font-semibold text-primary">
               <Check size={20} strokeWidth={2.6} aria-hidden="true" />{t('profileSaved')}
             </p>
           )}
@@ -132,14 +132,14 @@ export default function OwnerProfile({ owner, onSaved, onSignOut, activeTab, onT
         {onSwitchToDriver && (
           <button
             onClick={onSwitchToDriver}
-            className="flex min-h-14 items-center justify-center gap-2 rounded-[18px] bg-surface px-4 text-base font-bold text-primary shadow-card active:scale-[0.98]"
+            className="flex min-h-14 items-center justify-center gap-2 rounded-[18px] bg-surface px-4 text-base font-semibold text-primary shadow-card active:scale-[0.98]"
           >
             <Repeat size={20} strokeWidth={2.4} aria-hidden="true" />{t('switchToDriver', { business: driverFor })}
           </button>
         )}
         <button
           onClick={onSignOut}
-          className="flex min-h-14 items-center justify-center gap-2 rounded-[18px] bg-surface text-base font-bold text-danger shadow-card"
+          className="flex min-h-14 items-center justify-center gap-2 rounded-[18px] bg-surface text-base font-semibold text-danger shadow-card"
         >
           <LogOut size={20} strokeWidth={2.4} aria-hidden="true" />{t('signOut')}
         </button>
