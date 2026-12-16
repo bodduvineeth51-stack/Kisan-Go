@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Check, Pencil, Play, RotateCw } from 'lucide-react'
+import { ArrowLeft, Ellipsis, Pencil, Play, Timer, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import { formatMoney, formatHours } from '../lib/format'
 import { formatPhone, whatsappUrl } from '../lib/phone'
 import { customerBalances, daysSince } from '../lib/money'
 import { useWorkLabel } from '../lib/useWorkLabel'
 import CustomerForm from '../components/CustomerForm'
-import { BackButton, Chip, DateTile, ErrorCard, Spinner } from '../components/ui'
+import { BackButton, DateTile, ErrorCard, SecondaryButton, Sheet, Spinner } from '../components/ui'
 import { useTrans } from '../context/LangContext'
 
-// Owner's Customer page (kisan-design/screens/6-customer-page.html).
-// Start work lives here, at the top.
+// Owner's Customer page (design canvas board CustomerRefined): who they are,
+// what they owe, every job, Start work pinned at the bottom. Edit and delete
+// live behind the "more" button.
 export default function CustomerPage({ owner, customerId, onBack, onStartJob, onDeleted }) {
   const { t, lang } = useTrans()
   const [customer, setCustomer] = useState(null)
@@ -18,6 +19,8 @@ export default function CustomerPage({ owner, customerId, onBack, onStartJob, on
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [editing, setEditing] = useState(false)
+  const [sheet, setSheet] = useState(null) // 'menu' | 'delete'
+  const [deleting, setDeleting] = useState(false)
   const { workLabel } = useWorkLabel(owner.id)
 
   async function fetchAll() {
@@ -73,109 +76,165 @@ export default function CustomerPage({ owner, customerId, onBack, onStartJob, on
 
   const reminder = t('reminderMessage', { name: customer.name, amount: formatMoney(balance.due), owner: owner.name })
   const waited = daysSince(balance.since)
+  const owes = balance.due > 0
+  const deleteWhy = records.length === 0
+    ? t('deleteCustomerWhyNone')
+    : records.length === 1 ? t('deleteCustomerWhyOne') : t('deleteCustomerWhy', { n: records.length })
+
+  async function handleDelete() {
+    setError('')
+    setDeleting(true)
+    const { error } = await supabase.from('customers').delete().eq('id', customer.id)
+    setDeleting(false)
+    if (error) { setError(error.message); return }
+    onDeleted?.(customer)
+  }
 
   return (
-    <div className="min-h-svh">
-      <div className="mx-auto w-full max-w-lg">
-        <div className="flex flex-col gap-4 px-5 pb-10 pt-4">
-          {/* Header */}
-          <div className="flex items-center gap-3">
-            <BackButton onClick={onBack} />
-            <div className="min-w-0 flex-1">
-              <h1 className="truncate text-[22px] font-extrabold leading-[1.15] tracking-[-0.5px]">{customer.name}</h1>
-              <p className="text-[13px] font-medium text-muted">{formatPhone(customer.phone)}</p>
+    <div className="flex min-h-svh flex-col">
+      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col">
+        {/* Back + more (edit, delete) */}
+        <div className="flex items-center justify-between px-4 pt-3.5">
+          <RoundButton onClick={onBack} label={t('back')}>
+            <ArrowLeft size={24} strokeWidth={2.2} aria-hidden="true" />
+          </RoundButton>
+          <RoundButton onClick={() => setSheet('menu')} label={t('more')}>
+            <Ellipsis size={24} strokeWidth={2.4} aria-hidden="true" />
+          </RoundButton>
+        </div>
+
+        <div className="flex flex-1 flex-col px-4 pb-4">
+          {/* Who */}
+          <div className="flex items-center gap-3.5 px-1 pt-[18px]">
+            <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-mint-100 text-2xl font-bold text-primary">
+              {(customer.name.trim()[0] ?? '?').toUpperCase()}
+            </span>
+            <div className="min-w-0">
+              <h1 className="text-[26px] font-bold leading-8 tracking-[-0.3px] break-words">{customer.name}</h1>
+              <p className="text-base font-medium text-muted">{formatPhone(customer.phone)}</p>
             </div>
-            <button
-              onClick={() => setEditing(true)}
-              aria-label={t('editCustomer')}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-surface text-primary shadow-soft"
-            >
-              <Pencil size={18} strokeWidth={2.2} aria-hidden="true" />
-            </button>
           </div>
 
-          {/* Start work */}
-          <button
-            onClick={() => onStartJob(customer)}
-            className="flex h-[68px] shrink-0 items-center justify-center gap-3 rounded-[20px] bg-primary text-white shadow-start active:scale-[0.98]"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
-              <Play size={18} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-            </span>
-            <span className="text-xl font-extrabold tracking-[-0.3px]">{t('startWork')}</span>
-          </button>
+          {error && <div className="pt-4"><ErrorCard message={error} onRetry={fetchAll} /></div>}
 
-          {error && <ErrorCard message={error} onRetry={fetchAll} />}
-
-          {/* Owes you */}
-          <div className="flex flex-col gap-3 rounded-[20px] bg-surface px-[18px] py-4 shadow-card">
-            {balance.billed === 0 ? (
-              <p className="py-2 text-center text-[15px] font-semibold text-muted">{t('noWorkYet')}</p>
-            ) : (
-              <>
+          {balance.billed === 0 ? (
+            /* No work yet */
+            <div className="flex flex-1 flex-col items-center justify-center gap-2.5 px-6 py-10 text-center">
+              <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-surface text-primary">
+                <Timer size={34} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <p className="text-[19px] font-semibold">{t('noWorkTitle')}</p>
+              <p className="max-w-[260px] text-base font-medium leading-[23px] text-muted">{t('noWorkLine', { name: customer.name })}</p>
+            </div>
+          ) : (
+            <>
+              {/* Owes you / all paid */}
+              <div className="mt-[22px] flex flex-col gap-3.5 rounded-[24px] bg-surface p-[18px]">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-[13px] font-bold text-muted">{balance.due > 0 ? t('owesYou') : t('allPaidUp')}</p>
-                    <p className={`text-[34px] font-extrabold leading-[1.1] tracking-[-1px] ${balance.due > 0 ? 'text-due' : 'text-primary'}`}>
-                      {formatMoney(balance.due > 0 ? balance.due : balance.billed)}
+                    <p className="text-[15px] font-semibold text-muted">{owes ? t('owesYou') : t('allPaidUp')}</p>
+                    <p className={`text-[34px] font-bold leading-10 tracking-[-0.5px] ${owes ? 'text-due' : 'text-primary'}`}>
+                      {formatMoney(owes ? balance.due : balance.billed)}
                     </p>
                   </div>
-                  {balance.due > 0
-                    ? <Chip tone="due" className="rounded-[10px] text-xs">{t('daysCount', { n: waited })}</Chip>
-                    : <Chip className="rounded-[10px] text-xs">{t('paid')}</Chip>}
+                  <span className={`flex h-[30px] shrink-0 items-center rounded-full px-3 text-sm font-semibold ${owes ? 'bg-due-bg text-due' : 'bg-mint-100 text-primary'}`}>
+                    {owes ? t('daysCount', { n: waited }) : `✓ ${t('paid')}`}
+                  </span>
                 </div>
-                <div className="flex gap-2.5">
-                  {balance.due > 0 ? (
-                    <>
-                      <button
-                        onClick={togglePaid}
-                        className="h-[50px] flex-1 rounded-2xl bg-primary text-base font-bold text-white active:scale-[0.98]"
-                      >
-                        {t('markPaid')}
-                      </button>
-                      <a
-                        href={whatsappUrl(customer.phone, reminder) ?? undefined}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-[50px] items-center rounded-2xl bg-due-bg px-4 text-[15px] font-bold text-due"
-                      >
-                        {t('remind')}
-                      </a>
-                    </>
-                  ) : (
-                    <button onClick={togglePaid} className="h-[50px] flex-1 rounded-2xl bg-mint-50 text-base font-bold text-primary">
-                      {t('markUnpaid')}
+                {owes ? (
+                  <div className="flex gap-2.5">
+                    <button
+                      onClick={togglePaid}
+                      className="h-[52px] flex-1 rounded-2xl bg-primary px-3 text-[17px] font-semibold text-white active:scale-[0.98]"
+                    >
+                      {t('markPaid')}
                     </button>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
+                    <a
+                      href={whatsappUrl(customer.phone, reminder) ?? undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-[52px] items-center rounded-2xl bg-due-bg px-5 text-[17px] font-semibold text-due"
+                    >
+                      {t('remind')}
+                    </a>
+                  </div>
+                ) : (
+                  <button onClick={togglePaid} className="h-12 rounded-2xl bg-mint-50 text-base font-semibold text-primary">
+                    {t('markUnpaid')}
+                  </button>
+                )}
+              </div>
 
-          {/* History */}
-          {records.length > 0 && (
-            <div className="flex flex-col gap-2">
-              <h2 className="text-[17px] font-extrabold">{t('history')}</h2>
-              <div className="overflow-hidden rounded-[20px] bg-surface shadow-card">
+              {/* Work */}
+              <h2 className="mx-1 mb-2 mt-6 text-[15px] font-semibold text-muted">{t('work')}</h2>
+              <div className="overflow-hidden rounded-[24px] bg-surface">
                 {records.map((r) => (
-                  <div key={r.id} className="flex items-center gap-3 border-b border-divider px-3.5 py-2.5 last:border-b-0">
+                  <div key={r.id} className="flex items-center gap-3 border-b border-divider px-4 py-3.5 last:border-b-0">
                     <DateTile iso={r.created_at} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-bold">{workLabel(r)}</span>
-                      <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted">
-                        {formatHours(r.total_hours)}
-                        <span aria-hidden="true">·</span>
-                        <WhatsAppLine record={r} onRetry={() => retryWhatsapp(r)} />
-                      </span>
+                      <span className="block truncate text-base font-semibold">{workLabel(r)}</span>
+                      <span className="block text-sm font-medium text-muted">{formatHours(r.total_hours)}</span>
+                      <WhatsAppLine record={r} onRetry={() => retryWhatsapp(r)} />
                     </span>
-                    <span className="text-[15px] font-extrabold">{formatMoney(r.amount)}</span>
+                    <span className="shrink-0 text-[17px] font-bold">{formatMoney(r.amount)}</span>
                   </div>
                 ))}
               </div>
-            </div>
+            </>
           )}
         </div>
+
+        {/* Start work: always at the bottom, in thumb reach */}
+        <div className="sticky bottom-0 bg-bg px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-2">
+          <button
+            onClick={() => onStartJob(customer)}
+            className="flex h-16 w-full items-center justify-center gap-3 rounded-[20px] bg-primary text-white shadow-start active:scale-[0.98]"
+          >
+            <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/20">
+              <Play size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+            </span>
+            <span className="text-xl font-semibold">{t('startWork')}</span>
+          </button>
+        </div>
       </div>
+
+      {sheet === 'menu' && (
+        <Sheet title={customer.name} onClose={() => setSheet(null)}>
+          <div className="flex flex-col gap-1">
+            <button
+              onClick={() => { setSheet(null); setEditing(true) }}
+              className="flex h-[60px] items-center gap-3.5 rounded-2xl px-2 text-lg font-semibold text-ink active:bg-mint-50"
+            >
+              <Pencil size={22} strokeWidth={2.2} className="text-primary" aria-hidden="true" />
+              {t('editNameOrPhone')}
+            </button>
+            <button
+              onClick={() => setSheet('delete')}
+              className="flex h-[60px] items-center gap-3.5 rounded-2xl px-2 text-lg font-semibold text-danger active:bg-mint-50"
+            >
+              <Trash2 size={22} strokeWidth={2.2} aria-hidden="true" />
+              {t('deleteCustomer')}
+            </button>
+          </div>
+        </Sheet>
+      )}
+
+      {sheet === 'delete' && (
+        <Sheet title={t('deleteCustomerQ', { name: customer.name })} onClose={() => !deleting && setSheet(null)}>
+          <div className="flex flex-col gap-3">
+            <p className="text-[17px] font-medium leading-[25px] text-muted">{deleteWhy}</p>
+            {error && <p role="alert" className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-danger">{error}</p>}
+            <button
+              onClick={handleDelete}
+              disabled={deleting}
+              className="h-[58px] rounded-2xl bg-danger text-lg font-semibold text-white disabled:opacity-60"
+            >
+              {deleting ? t('loading') : t('deleteYes')}
+            </button>
+            <SecondaryButton onClick={() => setSheet(null)} disabled={deleting}>{t('cancel')}</SecondaryButton>
+          </div>
+        </Sheet>
+      )}
 
       {editing && (
         <CustomerForm
@@ -183,32 +242,36 @@ export default function CustomerPage({ owner, customerId, onBack, onStartJob, on
           ownerId={owner.id}
           onClose={() => setEditing(false)}
           onSaved={(saved) => { setCustomer(saved); setEditing(false) }}
-          onDeleted={onDeleted}
         />
       )}
     </div>
   )
 }
 
-// Short bill status under each history row: a small tick when sent,
-// Retry when it didn't go.
+function RoundButton({ onClick, label, children }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      className="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-ink active:scale-95"
+    >
+      {children}
+    </button>
+  )
+}
+
+// Bill status under each job: green tick when sent, tap to send when it didn't go.
 function WhatsAppLine({ record, onRetry }) {
   const { t } = useTrans()
   if (record.whatsapp_status === 'sent') {
-    return (
-      <span className="flex items-center gap-1 font-semibold">
-        <Check size={13} strokeWidth={3} className="text-primary" aria-hidden="true" />
-        {t('billSent')}
-      </span>
-    )
+    return <span className="block text-[13px] font-medium text-primary">✓ {t('billSent')}</span>
   }
   if (record.whatsapp_status === 'sending') {
-    return <span className="font-semibold">{t('whatsappSending')}</span>
+    return <span className="block text-[13px] font-medium text-muted">{t('whatsappSending')}</span>
   }
   return (
-    <button onClick={onRetry} className="-my-3 flex min-h-11 items-center gap-1 font-bold text-due">
-      <RotateCw size={13} strokeWidth={2.6} aria-hidden="true" />
-      {t('whatsappRetry')}
+    <button onClick={onRetry} className="-my-2 flex min-h-9 items-center text-left text-[13px] font-medium text-due">
+      {t('billNotSentTap')}
     </button>
   )
 }
