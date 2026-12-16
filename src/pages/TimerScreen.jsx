@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react'
-import { Check, Mic, Plus, RotateCw, Wallet, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, Mic, Plus, RotateCw, Tractor, Truck, Wallet, Wheat, X } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import { driverRpc, AccessRemovedError } from '../lib/roles'
 import { formatMoney, formatHours } from '../lib/format'
-import { lastVehicle, rememberVehicle } from '../lib/vehicles'
 import { holdUpdates } from '../lib/appUpdate'
 import VoiceEntry from '../components/VoiceEntry'
-import Avatar from '../components/Avatar'
-import { BackButton, ChoiceButton, Field, PrimaryButton, SecondaryButton, Sheet } from '../components/ui'
+import { BackButton, Field, PrimaryButton, SecondaryButton, Sheet } from '../components/ui'
 import { useTrans } from '../context/LangContext'
 
 function localDatetimeValue(date = new Date()) {
@@ -31,10 +29,10 @@ function fmtTime(iso) {
 
 const RING = 2 * Math.PI * 88 // circumference of the r=88 ring
 
-// Used by owners and drivers (kisan-design/screens/3-work-timer.html).
-// The clock starts as soon as the screen opens — picking the customer and
-// tapping Start work is the whole flow. Hours and amount are worked out by
-// the database (submit_work_record); the numbers here are only a preview.
+// Used by owners and drivers. With more than one vehicle, "Which vehicle?"
+// comes first, so a job never lands on the wrong vehicle by accident; the
+// clock then waits for Start. Hours and amount are worked out by the
+// database (submit_work_record); the numbers here are only a preview.
 export default function TimerScreen({
   customer,
   vehicleRates = [],
@@ -44,20 +42,15 @@ export default function TimerScreen({
   onAccessRemoved = () => {},
 }) {
   const { t, lang } = useTrans()
-  // Open with the vehicle this phone used last (an owner with two
-  // harvesters must not have every job land on "Harvester 1").
-  const [selectedType, setSelectedTypeState] = useState(() => {
-    const last = lastVehicle()
-    return vehicleRates.some((v) => v.type === last) ? last : vehicleRates[0]?.type ?? null
-  })
-  function setSelectedType(type) {
-    setSelectedTypeState(type)
-    rememberVehicle(type)
-  }
+  // Never guess the vehicle: only one is picked for you, and only when
+  // there is just one.
+  const [selectedType, setSelectedType] = useState(() => (vehicleRates.length === 1 ? vehicleRates[0].type : null))
   // Follows refreshed rates; null if the owner removed this vehicle meanwhile.
   const vehicle = vehicleRates.find((v) => v.type === selectedType) ?? null
+  // "Which vehicle?" step: before a new job, and again from Change.
+  const [picking, setPicking] = useState(vehicleRates.length > 1)
   const [sessions, setSessions] = useState([])
-  const [activeStart, setActiveStart] = useState(() => (vehicleRates.length ? new Date() : null))
+  const [activeStart, setActiveStart] = useState(null)
   const [now, setNow] = useState(() => Date.now())
   const [showAddTime, setShowAddTime] = useState(false)
   const [showVoice, setShowVoice] = useState(false)
@@ -161,6 +154,19 @@ export default function TimerScreen({
     )
   }
 
+  // Also when the chosen vehicle is gone (the owner removed or renamed it).
+  if ((picking || !vehicle) && vehicleRates.length > 0) {
+    return (
+      <VehiclePicker
+        rates={vehicleRates}
+        current={vehicle?.type ?? null}
+        customerName={customer.name}
+        onPick={(v) => { setError(''); setSelectedType(v.type); setPicking(false) }}
+        onBack={() => (vehicle ? setPicking(false) : onBack())}
+      />
+    )
+  }
+
   const shown = runningSession ? [...sessions, runningSession] : sessions
   const totalMins = shown.reduce((sum, s) => sum + sessionMins(s), 0)
   const amount = vehicle ? Math.round((totalMins / 60) * vehicle.hourly_rate) : 0
@@ -175,7 +181,7 @@ export default function TimerScreen({
         {/* Header */}
         <div className="flex h-11 items-center gap-3">
           <BackButton onClick={onBack} />
-          <h1 className="min-w-0 flex-1 truncate text-[22px] font-bold tracking-[-0.5px]">{t('workInProgress')}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-[22px] font-bold tracking-[-0.5px]">{customer.name}</h1>
           {(running || sessions.length > 0) && (
             <span
               className={`flex items-center gap-1.5 rounded-xl px-2.5 py-[5px] text-xs font-bold ${
@@ -188,31 +194,24 @@ export default function TimerScreen({
           )}
         </div>
 
-        {/* Customer */}
-        <div className="flex items-center gap-3 rounded-[20px] bg-surface py-2 pl-3 pr-2 shadow-card">
-          <Avatar name={customer.name} size="lg" />
-          <span className="min-w-0 flex-1 truncate text-[17px] font-bold">{customer.name}</span>
-          <button onClick={onBack} className="min-h-11 rounded-xl bg-mint-50 px-3 text-sm font-semibold text-primary">
-            {t('change')}
-          </button>
-        </div>
-
-        {/* Vehicle */}
+        {/* The chosen vehicle, with Change */}
         {vehicleRates.length === 0 ? (
           <p className="rounded-2xl bg-due-bg px-4 py-3 text-sm font-medium text-due">{t('noVehicles')}</p>
-        ) : (
-          <div className={`grid gap-2.5 ${vehicleRates.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
-            {vehicleRates.map((v) => {
-              const on = vehicle?.type === v.type
-              return (
-                <ChoiceButton key={v.type} selected={on} onClick={() => setSelectedType(v.type)} className="flex-col gap-0! leading-[1.2]">
-                  <span className="text-base">{v.type}</span>
-                  <span className={`text-xs ${on ? 'font-semibold' : 'font-medium text-muted'}`}>
-                    {t('ratePerHour', { rate: formatMoney(v.hourly_rate) })}
-                  </span>
-                </ChoiceButton>
-              )
-            })}
+        ) : vehicle && (
+          <div className="flex items-center gap-3 rounded-[18px] bg-surface py-2.5 pl-4 pr-2.5">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[17px] font-semibold">{vehicle.type}</p>
+              <p className="text-sm font-medium text-muted">{t('ratePerHour', { rate: formatMoney(vehicle.hourly_rate) })}</p>
+            </div>
+            {vehicleRates.length > 1 && (
+              <button
+                onClick={() => setPicking(true)}
+                disabled={submitPhase !== null}
+                className="min-h-11 rounded-[14px] bg-mint-50 px-3.5 text-base font-semibold text-primary"
+              >
+                {t('change')}
+              </button>
+            )}
           </div>
         )}
 
@@ -244,7 +243,7 @@ export default function TimerScreen({
           <button
             onClick={handleStart}
             disabled={!vehicle || submitPhase !== null}
-            className="flex h-[68px] shrink-0 items-center justify-center gap-3 rounded-[20px] bg-ink text-white shadow-dark active:scale-[0.98] disabled:opacity-40"
+            className="flex h-[68px] shrink-0 items-center justify-center gap-3 rounded-[20px] bg-primary text-white shadow-green active:scale-[0.98] disabled:opacity-40"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor" /></svg>
             <span className="text-[22px] font-bold">{sessions.length ? t('startAgain') : t('startBtn')}</span>
@@ -334,6 +333,54 @@ export default function TimerScreen({
           onClose={() => setShowVoice(false)}
         />
       )}
+    </div>
+  )
+}
+
+const VEHICLE_ICONS = { Harvester: Wheat, Thresher: Wheat, 'Seed Drill': Wheat, Trailer: Truck }
+
+// "Which vehicle?": one tap opens the timer, which then waits for Start.
+function VehiclePicker({ rates, current, customerName, onPick, onBack }) {
+  const { t } = useTrans()
+  return (
+    <div className="min-h-svh">
+      <div className="mx-auto flex w-full max-w-lg flex-col px-4 pb-6 pt-3.5">
+        <button
+          onClick={onBack}
+          aria-label={t('back')}
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-ink active:scale-95"
+        >
+          <ArrowLeft size={24} strokeWidth={2.2} aria-hidden="true" />
+        </button>
+        <div className="px-1 pt-[22px]">
+          <h1 className="text-[28px] font-bold leading-[34px] tracking-[-0.3px]">{t('whichVehicle')}</h1>
+          <p className="mt-1 text-[17px] font-medium leading-6 text-muted">{t('workFor', { name: customerName })}</p>
+        </div>
+        <div role="radiogroup" aria-label={t('whichVehicle')} className="mt-[22px] flex flex-col gap-3">
+          {rates.map((v) => {
+            const on = v.type === current
+            const Icon = VEHICLE_ICONS[v.type] ?? Tractor
+            return (
+              <button
+                key={v.type}
+                role="radio"
+                aria-checked={on}
+                onClick={() => onPick(v)}
+                className={`flex min-h-20 items-center gap-3.5 rounded-[20px] border-2 bg-surface px-4 py-3.5 text-left active:bg-mint-50 ${on ? 'border-primary' : 'border-transparent'}`}
+              >
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-primary ${on ? 'bg-mint-100' : 'bg-mint-50'}`}>
+                  <Icon size={26} strokeWidth={2} aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[19px] font-semibold leading-[25px]">{v.type}</span>
+                  <span className="block text-base font-medium text-muted">{t('ratePerHour', { rate: formatMoney(v.hourly_rate) })}</span>
+                </span>
+                <ChevronRight size={22} strokeWidth={2.2} className="text-muted" aria-hidden="true" />
+              </button>
+            )
+          })}
+        </div>
+      </div>
     </div>
   )
 }
